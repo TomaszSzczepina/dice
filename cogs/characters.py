@@ -2,9 +2,15 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 import sqlite3
+import os
 
 # --- BAZA DANYCH ---
-conn = sqlite3.connect('postacie.db')
+
+if not os.path.exists('data'):
+    os.makedirs('data')
+
+conn = sqlite3.connect('data/postacie.db')
+
 cursor = conn.cursor()
 
 cursor.execute('''
